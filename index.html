@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+    color: #fff;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .container {
+    max-width: 900px;
+    padding: 50px;
+    background: rgba(0,0,0,0.4);
+    border-radius: 25px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.3);
+    z-index: 1;
+  }
+
+  .poem {
+    display: none;
+    font-size: 22px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+  }
+
+  .poem.show {
+    display: block;
+    opacity: 1;
+  }
+
+  button {
+    background-color: #ff4d6d;
+    border: none;
+    padding: 14px 30px;
+    font-size: 20px;
+    color: white;
+    border-radius: 35px;
+    cursor: pointer;
+    transition: 0.4s;
+    box-shadow: 0 0 15px rgba(255,77,109,0.6);
+  }
+
+  button:hover {
+    background-color: #ff1e4d;
+    box-shadow: 0 0 25px rgba(255,30,77,0.8);
+  }
+
+  #final {
+    display: none;
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 20px;
+    color: #ffe1e9;
+    animation: pulse 1s infinite alternate;
+  }
+
+  @keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 18px;
+    color: #ff4d6d;
+    animation: floatUp linear forwards;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-120vh) scale(0.7); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="poem" id="poem1">
+    <p>My love, you are my sun in the coldest mornings,<br>
+    my warmth when life feels heavy,<br>
+    my light when everything seems dark.</p>
+  </div>
+  <div class="poem" id="poem2">
+    <p>Every star I see reminds me of you,<br>
+    because even from far away,<br>
+    you shine brighter than anything I’ve ever known.</p>
+  </div>
+  <div class="poem" id="poem3">
+    <p>From the first time I looked into your eyes—<br>
+    that universe between blue and green—<br>
+    I knew the sky and the sea once fell in love, and from them, they created you.</p>
+  </div>
+  <div class="poem" id="poem4">
+    <p>Your laugh is contagious, your smile dazzling,<br>
+    I adore how you hold my hand, how you care for me,<br>
+    how your touch makes every moment unforgettable.</p>
+  </div>
+  <div class="poem" id="poem5">
+    <p>You are calm and fire, strength and gentleness,<br>
+    all at once—the force that keeps me steady.<br>
+    With you, every day feels infinite and bright.</p>
+  </div>
+  <div class="poem" id="poem6">
+    <p>Your love softens my darkest nights,<br>
+    your embrace feels like home,<br>
+    your care is a comfort my heart has never known.</p>
+  </div>
+  <div class="poem" id="poem7">
+    <p>Every touch, every kiss, every whispered word,<br>
+    ignites the stars, fuels the sun,<br>
+    and fills my heart with a love beyond words.</p>
+  </div>
+  <div class="poem" id="poem8">
+    <p>Hand in hand, walking through life,<br>
+    tasting new flavors, sharing music,<br>
+    laughing, dreaming, loving—always together.</p>
+  </div>
+  <div class="poem" id="poem9">
+    <p>You are my Saturn—my balance, my constancy, my destiny.<br>
+    In your eyes I orbit, in your heart I rest,<br>
+    forever bound in this love that knows no time.</p>
+  </div>
+  <div class="poem" id="poem10">
+    <p>Every heartbeat whispers, every thought carries you,<br>
+    my tenderness, my care, my love—<br>
+    all of me belongs to you.</p>
+  </div>
+
+  <button id="nextBtn">Next ❤️</button>
+  <div id="final">Will you be my Valentine? 💖</div>
+</div>
+
+<script>
+  const poems = document.querySelectorAll('.poem');
+  const nextBtn = document.getElementById('nextBtn');
+  const final = document.getElementById('final');
+  let index = 0;
+
+  function showPoem(i) {
+    poems.forEach(p => p.classList.remove('show'));
+    if (i < poems.length) {
+      poems[i].classList.add('show');
+    } else {
+      nextBtn.style.display = 'none';
+      final.style.display = 'block';
+    }
+  }
+
+  nextBtn.addEventListener('click', () => {
+    showPoem(index);
+    index++;
+  });
+
+  showPoem(index);
+
+  // Crear corazones flotando continuamente
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (Math.random() * 12 + 16) + 'px';
+    heart.innerHTML = '❤️';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 500);
+</script>
+</body>
+</html>
